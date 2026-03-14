@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>地球绕太阳公转3D模型</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #000;
+            color: white;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+        
+        #container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+        
+        #info-panel {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 8px;
+            z-index: 100;
+            max-width: 300px;
+        }
+        
+        #controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 8px;
+            z-index: 100;
+            width: 80%;
+            max-width: 600px;
+        }
+        
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .slider-container label {
+            min-width: 80px;
+        }
+        
+        input[type="range"] {
+            flex: 1;
+        }
+        
+        #season-display {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        #time-display {
+            text-align: center;
+            font-size: 16px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <div id="info-panel">
+            <h3>地球公转模拟</h3>
+            <p>• 拖动时间轴观察地球位置变化</p>
+            <p>• 观察太阳直射点移动</p>
+            <p>• 查看昼夜长短变化</p>
+            <p>• 体验季节变化和极昼极夜现象</p>
+        </div>
+        
+        <div id="controls">
+            <div class="slider-container">
+                <label for="time-slider">时间轴:</label>
+                <input type="range" id="time-slider" min="0" max="365" value="0" step="1">
+                <span id="day-display">第 0 天</span>
+            </div>
+            
+            <div class="slider-container">
+                <label for="speed-slider">速度:</label>
+                <input type="range" id="speed-slider" min="1" max="10" value="1">
+                <span id="speed-display">1x</span>
+            </div>
+            
+            <div id="season-display">春分</div>
+            <div id="time-display">太阳直射点: 赤道 | 昼夜等长</div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
