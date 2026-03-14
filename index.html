@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>地球绕太阳公转3D模型</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #000;
+            font-family: Arial, sans-serif;
+        }
+        #container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+        #info-panel {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: white;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        #timeline-container {
+            position: absolute;
+            bottom: 30px;
+            left: 10%;
+            width: 80%;
+            color: white;
+        }
+        #timeline {
+            width: 100%;
+            margin: 10px 0;
+        }
+        #date-display {
+            text-align: center;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div id="container"></div>
+    <div id="info-panel">
+        <h3>地球公转模型</h3>
+        <p>季节: <span id="season">春分</span></p>
+        <p>太阳直射点: <span id="sun-position">赤道</span></p>
+        <p>昼夜情况: <span id="day-night">昼夜等长</span></p>
+    </div>
+    <div id="timeline-container">
+        <input type="range" id="timeline" min="0" max="365" value="0" step="1">
+        <div id="date-display">3月21日 (春分)</div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/controls/OrbitControls.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
